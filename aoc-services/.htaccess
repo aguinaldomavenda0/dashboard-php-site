@@ -1,0 +1,18 @@
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteBase /aoc-services/
+
+    # Se o arquivo ou diretório não existir, redireciona para index.php
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^ index.php [QSA,L]
+</IfModule>
+
+# Segurança básica
+<FilesMatch "\.(ini|sql|sh|bat|md)$">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
+
+# Forçar JSON por padrão
+AddType application/json .json
